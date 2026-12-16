@@ -4,7 +4,11 @@
     "details": [
       {
         "appID": "UHA77MWXMX.com.velyt",
-        "paths": ["/velyt-web/search/vehicle/*", "/velyt-web/favorites/compare*"]
+        "paths": [
+          "/velyt-web/matches/*",
+          "/velyt-web/more/*",
+          "/velyt-web/inspection*"
+        ]
       }
     ]
   }

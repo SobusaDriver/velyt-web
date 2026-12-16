@@ -3,7 +3,7 @@
 <head>
   <script>
     document.documentElement.classList.add('js')
-    // The 404 handler replays deep paths (e.g. /velyt-web/search/vehicle/x) on this
+    // The 404 handler replays deep paths (e.g. /velyt-web/matches/vehicle/x) on this
     // page, where relative links would resolve under the deep path and 404.
     if (location.pathname.indexOf("/velyt-web/") === 0) {
       document.write('<base href="/velyt-web/">')
@@ -1348,12 +1348,12 @@
       const isAndroid = /Android/i.test(ua)
 
       const path = window.location.pathname.replace(/\/$/, '')
-      const appRouteMatch = path.match(/\/(search|favorites|matches|vehicle)\/.+/)
+      const appPath = path.replace(/^\/velyt-web/, '')
+      const appRouteMatch = appPath.match(/^\/(matches|more|inspection)(\/.*)?$/)
       const isDeepLink = !!appRouteMatch
 
       if (isDeepLink) {
-        const appPath = appRouteMatch[0]
-        const scheme = `velyt://${appPath}${window.location.search}${window.location.hash}`
+        const scheme = `velyt://${appRouteMatch[1]}${appRouteMatch[2] || ''}${window.location.search}${window.location.hash}`
         const hero = document.getElementById('hero-section')
         const redirect = document.getElementById('deep-link-redirect')
         if (hero) hero.style.display = 'none'

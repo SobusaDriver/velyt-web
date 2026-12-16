@@ -112,7 +112,7 @@ fair-price range computed by the app's own estimator (`fairprice.js`) from Revis
 Motor values (`vehicle_prices`, public), the Fasecolda reference rows and the
 catalog range, with the same brand market adjustment the app applies
 (`market_modifiers`, bundled as `brandmods.js`). It is deliberately limited: no fair price, peritaje, alerts or saved
-vehicles. Every card links to `/search/vehicle/<id>` (universal link into the app)
+vehicles. Every card links to `/matches/vehicle/<id>` (universal link into the app)
 and the page carries an App Store CTA tagged `ct=web-onboarding`.
 
 Answers are stored in `localStorage["velyt:onboarding"]`, so a returning visitor
