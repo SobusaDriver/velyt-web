@@ -6,7 +6,8 @@
         "appID": "UHA77MWXMX.com.velyt",
         "paths": [
           "/velyt-web/matches/*",
-          "/velyt-web/more/*",
+          "/velyt-web/fair-price*",
+          "/velyt-web/settings*",
           "/velyt-web/inspection*"
         ]
       }

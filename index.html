@@ -1349,7 +1349,7 @@
 
       const path = window.location.pathname.replace(/\/$/, '')
       const appPath = path.replace(/^\/velyt-web/, '')
-      const appRouteMatch = appPath.match(/^\/(matches|more|inspection)(\/.*)?$/)
+      const appRouteMatch = appPath.match(/^\/(matches|fair-price|settings|inspection)(\/.*)?$/)
       const isDeepLink = !!appRouteMatch
 
       if (isDeepLink) {
