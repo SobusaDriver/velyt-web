@@ -569,6 +569,9 @@
         marketModifierPct: window.VelytBrandMods
           ? window.VelytBrandMods.resolveBrandModifierPct(brandModifiers, vehicle.make)
           : undefined,
+        generalModifierPct: window.VelytBrandMods
+          ? window.VelytBrandMods.resolveGeneralModifierPct(brandModifiers)
+          : undefined,
       })
       if (estimate.estimatedPrice > 0) {
         vehicle.fairPrice = {

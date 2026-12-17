@@ -275,6 +275,9 @@
     var marketModifierPct = window.VelytBrandMods
       ? window.VelytBrandMods.resolveBrandModifierPct(brandRows, make)
       : undefined
+    var generalModifierPct = window.VelytBrandMods
+      ? window.VelytBrandMods.resolveGeneralModifierPct(brandRows)
+      : undefined
 
     var estimate = EST.estimateFairPrice({
       make: make,
@@ -286,6 +289,7 @@
       catalogMinPrice: Number.isFinite(minCatalog) ? minCatalog : undefined,
       catalogMaxPrice: maxCatalog > 0 ? maxCatalog : undefined,
       marketModifierPct: marketModifierPct,
+      generalModifierPct: generalModifierPct,
     })
 
     if (!estimate || estimate.estimatedPrice <= 0) {
