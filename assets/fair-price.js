@@ -61,7 +61,7 @@
   // The catalog only changes when it is re-synced, so the first visit pays for
   // the pages and the next ones read them from here. Bump the version when the
   // shape changes; the seven days cap keeps a stale price from living forever.
-  var CACHE_KEY = "velyt:vehicles:v1"
+  var CACHE_KEY = "velyt:vehicles:v2"
   var CACHE_TTL = 7 * 24 * 60 * 60 * 1000
 
   function cachedVehicles() {
@@ -92,7 +92,7 @@
     for (var from = 0; ; from += 1000) {
       var url =
         CFG.supabaseUrl +
-        "/rest/v1/vehicles?select=make,model,year_range,min_price_cop,max_price_cop&order=id&limit=1000&offset=" +
+        "/rest/v1/vehicles?select=make,model,year_range,min_price_cop,max_price_cop,body_type,drivetrain,engine_displacement_l,fuel_type&order=id&limit=1000&offset=" +
         from
       var res = await fetch(url, {
         headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey },
@@ -206,6 +206,26 @@
     return modifiersPromise
   }
 
+  var rulesPromise = null
+
+  /** Configurable BE price rules (extra depreciation, etc.). */
+  function priceRules() {
+    if (!rulesPromise) {
+      rulesPromise = fetch(
+        CFG.supabaseUrl +
+          "/rest/v1/price_adjustment_rules?select=slug,active,priority,adjustment_pct,conditions",
+        { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } },
+      )
+        .then(function (res) {
+          return res.ok ? res.json() : []
+        })
+        .catch(function () {
+          return []
+        })
+    }
+    return rulesPromise
+  }
+
   /** Per-year reference values for this model, split by guide. */
   async function referencesFor(make, model, year) {
     var token = normalize(model).split(" ")[0]
@@ -270,7 +290,9 @@
     var kms = Number(kmsInput.value)
     var refs = await referencesFor(make, model, year)
     var brandRows = await modifiers()
+    var ruleRows = await priceRules()
     if (mine !== requestId) return
+    var chosen = yearRows[0] || rows[0] || {}
     var revista = refs.revista
     var marketModifierPct = window.VelytBrandMods
       ? window.VelytBrandMods.resolveBrandModifierPct(brandRows, make)
@@ -290,6 +312,11 @@
       catalogMaxPrice: maxCatalog > 0 ? maxCatalog : undefined,
       marketModifierPct: marketModifierPct,
       generalModifierPct: generalModifierPct,
+      bodyType: chosen.body_type,
+      drivetrain: chosen.drivetrain,
+      engineDisplacementL: chosen.engine_displacement_l,
+      fuelType: chosen.fuel_type,
+      priceRules: ruleRows,
     })
 
     if (!estimate || estimate.estimatedPrice <= 0) {

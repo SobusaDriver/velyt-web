@@ -522,6 +522,17 @@
     } catch (e) {
       brandModifiers = []
     }
+    var priceRules = []
+    try {
+      var rulesRes = await fetch(
+        CFG.supabaseUrl +
+          "/rest/v1/price_adjustment_rules?select=slug,active,priority,adjustment_pct,conditions",
+        { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } },
+      )
+      if (rulesRes.ok) priceRules = await rulesRes.json()
+    } catch (e) {
+      priceRules = []
+    }
 
     matches.forEach(function (vehicle) {
       var year = subjectYear(vehicle.year_range)
@@ -572,6 +583,11 @@
         generalModifierPct: window.VelytBrandMods
           ? window.VelytBrandMods.resolveGeneralModifierPct(brandModifiers)
           : undefined,
+        bodyType: vehicle.body_type,
+        drivetrain: vehicle.drivetrain,
+        engineDisplacementL: vehicle.engine_displacement_l,
+        fuelType: vehicle.fuel_type,
+        priceRules: priceRules,
       })
       if (estimate.estimatedPrice > 0) {
         vehicle.fairPrice = {
