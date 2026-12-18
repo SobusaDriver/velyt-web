@@ -38,7 +38,7 @@ window.VELYT_ONBOARDING = {
     "block": "a",
     "emoji": "👥",
     "title": "¿Cuántos pasajeros viajarán regularmente?",
-    "subtitle": "Incluye al conductor en el conteo total de personas.",
+    "subtitle": "Incluye al conductor en el conteo total de personas",
     "options": [
      {
       "value": "1_2",
@@ -72,7 +72,7 @@ window.VELYT_ONBOARDING = {
     "block": "a",
     "emoji": "📦",
     "title": "¿Necesitas transportar carga voluminosa o pesada frecuentemente?",
-    "subtitle": "Así sabemos si necesitas platón, van de carga o baúl normal.",
+    "subtitle": "Así sabemos si necesitas platón, van de carga o baúl normal",
     "options": [
      {
       "value": "NO",
@@ -100,7 +100,7 @@ window.VELYT_ONBOARDING = {
     "block": "a",
     "emoji": "💰",
     "title": "¿Cuál es tu rango de inversión?",
-    "subtitle": "Elige cómo pagarías y hasta cuánto quieres invertir.",
+    "subtitle": "Elige cómo pagarías y hasta cuánto quieres invertir",
     "min": 0,
     "max": 200,
     "step": 10,
@@ -112,7 +112,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "🛣️",
     "title": "¿En qué tipo de vías lo usarás principalmente?",
-    "subtitle": "El terreno define el tipo de tracción y suspensión que necesitas.",
+    "subtitle": "El terreno define el tipo de tracción y suspensión que necesitas",
     "options": [
      {
       "value": "URBAN_ASPHALT",
@@ -186,7 +186,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "⛽",
     "title": "¿Qué tipo de motorización estás dispuesto a considerar?",
-    "subtitle": "Marca todas las que apliquen.",
+    "subtitle": "Marca todas las que apliquen",
     "options": [
      {
       "value": "GASOLINE",
@@ -220,7 +220,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "📅",
     "title": "¿Qué tan antiguo puede ser el vehículo?",
-    "subtitle": "Desde cero kilómetros hasta el más antiguo que considerarías.",
+    "subtitle": "Desde cero kilómetros hasta el más antiguo que considerarías",
     "options": [
      {
       "value": "1",
@@ -260,7 +260,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "💎",
     "title": "¿Qué tipo de marcas prefieres?",
-    "subtitle": "Elige un estilo de marca y filtraremos los resultados.",
+    "subtitle": "Elige un estilo de marca y filtraremos los resultados",
     "options": [
      {
       "value": "ESTABLISHED",
@@ -318,7 +318,7 @@ window.VELYT_ONBOARDING = {
     "block": "a",
     "emoji": "👥",
     "title": "How many passengers will travel regularly?",
-    "subtitle": "Include the driver in the total count of people.",
+    "subtitle": "Include the driver in the total count of people",
     "options": [
      {
       "value": "1_2",
@@ -352,7 +352,7 @@ window.VELYT_ONBOARDING = {
     "block": "a",
     "emoji": "📦",
     "title": "Do you need to transport bulky or heavy cargo frequently?",
-    "subtitle": "So we know whether you need a flatbed, a cargo van or a normal trunk.",
+    "subtitle": "So we know whether you need a flatbed, a cargo van or a normal trunk",
     "options": [
      {
       "value": "NO",
@@ -380,7 +380,7 @@ window.VELYT_ONBOARDING = {
     "block": "a",
     "emoji": "💰",
     "title": "What is your investment range?",
-    "subtitle": "Pick how you would pay and how much you want to invest.",
+    "subtitle": "Pick how you would pay and how much you want to invest",
     "min": 0,
     "max": 200,
     "step": 10,
@@ -392,7 +392,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "🛣️",
     "title": "What type of roads will you mainly use?",
-    "subtitle": "The terrain defines the traction and suspension type you need.",
+    "subtitle": "The terrain defines the traction and suspension type you need",
     "options": [
      {
       "value": "URBAN_ASPHALT",
@@ -426,7 +426,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "🚗",
     "title": "What type of vehicle do you prefer?",
-    "subtitle": "Body type affects comfort, cargo space, and terrain capability.",
+    "subtitle": "Body type affects comfort, cargo space, and terrain capability",
     "options": [
      {
       "value": "SEDAN",
@@ -466,7 +466,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "⛽",
     "title": "What type of powertrain do you consider?",
-    "subtitle": "Pick every fuel you would accept.",
+    "subtitle": "Pick every fuel you would accept",
     "options": [
      {
       "value": "GASOLINE",
@@ -500,7 +500,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "📅",
     "title": "How old can the vehicle be?",
-    "subtitle": "From brand new up to the oldest you'd consider.",
+    "subtitle": "From brand new up to the oldest you'd consider",
     "options": [
      {
       "value": "1",
@@ -540,7 +540,7 @@ window.VELYT_ONBOARDING = {
     "block": "b",
     "emoji": "💎",
     "title": "What kind of brands do you prefer?",
-    "subtitle": "Choose a brand style and we'll filter results to match.",
+    "subtitle": "Choose a brand style and we'll filter results to match",
     "options": [
      {
       "value": "ESTABLISHED",
