@@ -121,7 +121,7 @@ skips the intro. No account, no email, nothing sent to a server.
 ## Copy claims
 
 The page never names a price source. It says **"referencias de mercado"** and
-**"12.8k+ precios de referencia"**, and always with a `+` so a growing database
+**"13.3k+ referencias de mercado"**, and always with a `+` so a growing database
 never makes the claim wrong. The exact provenance stays here:
 
 | What the page says | Where it comes from |
@@ -129,7 +129,7 @@ never makes the claim wrong. The exact provenance stays here:
 | **3.300+ vehículos**, 154 marcas | `select count(*) from vehicles` → 3.303 (1.801 modelos) at the time of writing |
 | **9 preguntas** | `PROFILING_STEP_IDS` in `src/domain/profilingGate.ts` (9 questions + confirm) |
 | **9+ portales** | the 9 scrapers in `src/services/listings/index.ts` (autocosmos, autoland, bellpi, wcar, carroya, delaespriellamotors, triplo, vendetunave, loscoches) |
-| **12.8k+ referencias de mercado** | `select count(*) from vehicle_prices` → 12.848 rows (9.276 Revista Motor + 3.572 Fasecolda, one per model-year after de-duplication) |
+| **13.3k+ referencias de mercado** | `select count(*) from vehicle_prices` → 13.386 rows (3.579 Fasecolda + 9.807 Revista Motor / usado, per `docs/data-facts.md`) |
 
 Three rules that were easy to get wrong:
 
