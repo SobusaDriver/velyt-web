@@ -47,6 +47,10 @@ Do not re-add a Pages workflow to `velyt-app`: Pages is not enabled there, so
 ## Current configuration
 
 - App Store: `https://apps.apple.com/co/app/velyt/id6778179192`
+- Smart download page: `/descargar/` redirects iOS to the App Store, passing
+  the incoming `?ct=` through (default `web-descargar`). Android shows "Muy
+  pronto en Google Play" until the listing is live; then set
+  `ANDROID_LIVE = true` in `descargar/index.html`.
 - Google Play: **not published.** The badge is shown disabled with a
   "Próximamente" label and links nowhere. When the app ships, restore the link in
   `index.html` and the Android fallback in the deep-link script.
@@ -86,6 +90,7 @@ Team ID `UHA77MWXMX`; Android fingerprint comes from the release keystore
 .
 ├── index.html                   Landing page
 ├── calculadora/index.html       Simulador de cuota (runs assets/financing.js)
+├── descargar/index.html         Smart store redirect: iOS → App Store, Android → "Muy pronto"
 ├── onboarding/index.html        Preguntas del perfil + matches del backend
 ├── precio-justo/index.html      Calculadora de precio justo (assets/fair-price.js)
 ├── privacidad.html              Política de privacidad

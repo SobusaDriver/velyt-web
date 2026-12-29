@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Descargar Velyt · velyt</title>
+  <meta name="description" content="Descarga Velyt, la súper app de carros en Colombia.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06070a">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css?v=6">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/analytics.js" defer></script>
+  <style>
+    .dl { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 40px 22px; text-align: center; }
+    .dl-mark { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
+    .dl h1 { font-family: var(--display); font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: -.03em; line-height: 1.1; }
+    .dl p { color: var(--text-secondary); max-width: 38ch; }
+    .dl .app-buttons { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+    .dl .store-btn-wrap img { height: 46px; }
+    .dl .store-btn-wrap.is-soon { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .dl .store-btn-wrap.is-soon img { opacity: .45; cursor: not-allowed; }
+    .dl .soon-label { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); }
+    .dl-hint { font-size: .82rem; color: var(--text-tertiary); margin-top: 8px; }
+    .dl-hint a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .when-android { display: none; }
+    html[data-os="android"] .when-android { display: inline; }
+    html[data-os="android"] .when-default { display: none; }
+    html[data-os="android"] #ios-link { display: none; }
+  </style>
+  <script>
+    ;(function () {
+      var ua = navigator.userAgent || ''
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+      var isAndroid = /Android/i.test(ua)
+      var raw = new URLSearchParams(location.search).get('ct') || ''
+      var ct = /^[a-z0-9-]{1,32}$/i.test(raw) ? raw : 'web-descargar'
+      var APP_STORE = 'https://apps.apple.com/co/app/velyt/id6778179192'
+      // shortcut: the Google Play listing is not published yet; flip ANDROID_LIVE when it is.
+      var ANDROID_STORE = 'https://play.google.com/store/apps/details?id=com.velyt'
+      var ANDROID_LIVE = false
+
+      function addCt(url) {
+        return url + (url.indexOf('?') === -1 ? '?' : '&') + 'ct=' + encodeURIComponent(ct)
+      }
+
+      if (isIOS) {
+        location.replace(addCt(APP_STORE))
+        return
+      }
+
+      if (isAndroid) {
+        document.documentElement.setAttribute('data-os', 'android')
+        if (ANDROID_LIVE) location.replace(ANDROID_STORE + '&referrer=' + encodeURIComponent('utm_source=' + ct))
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var ios = document.getElementById('ios-link')
+        if (ios) ios.href = addCt(APP_STORE)
+      })
+    })()
+  </script>
+</head>
+<body>
+  <main class="dl">
+    <img class="dl-mark" src="../assets/apple-touch-icon.png" alt="Velyt" width="84" height="84">
+    <h1>
+      <span class="when-default">Descarga Velyt</span>
+      <span class="when-android">Muy pronto en Google Play</span>
+    </h1>
+    <p>
+      <span class="when-default">La súper app de carros en Colombia. Compra, cuida y vende con precio justo, peritaje por placa y vencimientos al día.</span>
+      <span class="when-android">Velyt está en camino a Google Play. Mientras tanto, conoce todo lo que hace en la web.</span>
+    </p>
+    <div class="app-buttons">
+      <a id="ios-link" href="https://apps.apple.com/co/app/velyt/id6778179192?ct=web-descargar" data-cta="descargar-appstore">
+        <img src="../assets/app-store-badge.svg" alt="Descárgala en el App Store" height="46">
+      </a>
+      <div class="store-btn-wrap is-soon" aria-disabled="true">
+        <img src="../assets/google-play-badge.svg" alt="Google Play — próximamente" height="46">
+        <span class="soon-label">Próximamente</span>
+      </div>
+    </div>
+    <p class="dl-hint"><a href="../">Conoce Velyt →</a></p>
+  </main>
+</body>
+</html>
