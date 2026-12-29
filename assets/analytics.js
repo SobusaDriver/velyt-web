@@ -2,11 +2,49 @@
 (function () {
   var token = "phc_BGW2g8s2AXDq35A2e29A9KoTjbGTysrLUywLEEmeA39q"
   if (!token) return
+  var host = "https://us.i.posthog.com"
+
+  function distinctId() {
+    try {
+      var raw = localStorage.getItem('ph_' + token + '_posthog')
+      if (raw) {
+        var saved = JSON.parse(raw).distinct_id
+        if (saved) return saved
+      }
+      var own = localStorage.getItem('velyt_distinct_id')
+      if (!own) {
+        own = typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : 'anon-' + Date.now() + Math.random().toString(16).slice(2)
+        localStorage.setItem('velyt_distinct_id', own)
+      }
+      return own
+    } catch (e) {
+      return 'anon-' + Date.now() + Math.random().toString(16).slice(2)
+    }
+  }
+
+  // Keepalive capture for pages that leave before posthog-js loads (the store redirect).
+  window.velytTrack = function (event, props) {
+    var body = JSON.stringify({
+      api_key: token,
+      event: event,
+      distinct_id: distinctId(),
+      properties: Object.assign({ page: location.pathname }, props || {}),
+    })
+    return fetch(host + '/i/v0/e/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body,
+      keepalive: true,
+    }).catch(function () {})
+  }
+
   var script = document.createElement('script')
   script.src = 'https://cdn.jsdelivr.net/npm/posthog-js@1/dist/array.js'
   script.async = true
   script.onload = function () {
-    posthog.init(token, { api_host: "https://us.i.posthog.com", capture_pageview: true })
+    posthog.init(token, { api_host: host, capture_pageview: true })
   }
   document.head.appendChild(script)
 
