@@ -47,10 +47,13 @@ Do not re-add a Pages workflow to `velyt-app`: Pages is not enabled there, so
 ## Current configuration
 
 - App Store: `https://apps.apple.com/co/app/velyt/id6778179192`
+- Apple provider token: `128952463` (generated 2026-12-29 in App Store Connect →
+  Analytics → Acquisition → Campaigns; every App Store CTA carries
+  `?pt=128952463&ct=<slug>`).
 - Smart download page: `/descargar/` redirects iOS to the App Store, passing
-  the incoming `?ct=` through (default `web-descargar`) and `?pt=` when present.
-  Android shows "Muy pronto en Google Play" until the listing is live; then set
-  `ANDROID_LIVE = true` in `descargar/index.html`.
+  the incoming `?ct=` through (default `web-descargar`) and `?pt=` when present
+  (default `128952463`). Android shows "Muy pronto en Google Play" until the
+  listing is live; then set `ANDROID_LIVE = true` in `descargar/index.html`.
 - Google Play: **not published.** The badge is shown disabled with a
   "Próximamente" label and links nowhere. When the app ships, restore the link in
   `index.html` and the Android fallback in the deep-link script.
@@ -159,12 +162,11 @@ pages that navigate away before posthog-js finishes loading.
 
 `/descargar/` sends `download_page_viewed` with `{ os, store, ct, redirected,
 has_pt }` before redirecting, so iOS hits are recorded even though the page
-leaves immediately. App Store links carry `?ct=web-landing` or
-`?ct=web-calculadora`.
+leaves immediately. App Store links carry `?pt=128952463&ct=web-landing` or
+`?pt=128952463&ct=web-calculadora`.
 
-Installs are only attributed by Apple when the link also has the provider token:
-`https://apps.apple.com/co/app/velyt/id6778179192?pt=<provider-token>&ct=<slug>`.
-`/descargar/` forwards `?pt=` (or set `PROVIDER_TOKEN` in `descargar/index.html`).
-Add `pt` to the direct labels in `index.html` (two places) and
-`calculadora/index.html` once it is known in App Store Connect.
+Apple attributes installs to a campaign when the link carries both the provider
+token and the campaign token:
+`https://apps.apple.com/co/app/velyt/id6778179192?pt=128952463&ct=<slug>`.
+`/descargar/` forwards `?pt=` (or falls back to `PROVIDER_TOKEN` = `128952463`).
 

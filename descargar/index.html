@@ -44,7 +44,7 @@
       var ANDROID_STORE = 'https://play.google.com/store/apps/details?id=com.velyt'
       var ANDROID_LIVE = false
       // App Store provider token (or pass ?pt= in the link); needed for Apple install attribution.
-      var PROVIDER_TOKEN = ''
+      var PROVIDER_TOKEN = '128952463'
       var rawPt = params.get('pt') || ''
       var pt = /^[A-Za-z0-9_-]{1,64}$/.test(rawPt) ? rawPt : PROVIDER_TOKEN
       var APP_STORE = 'https://apps.apple.com/co/app/velyt/id6778179192'
@@ -96,7 +96,7 @@
       <span class="when-android">Velyt está en camino a Google Play. Mientras tanto, conoce todo lo que hace en la web.</span>
     </p>
     <div class="app-buttons">
-      <a id="ios-link" href="https://apps.apple.com/co/app/velyt/id6778179192?ct=web-descargar" data-cta="descargar-appstore">
+      <a id="ios-link" href="https://apps.apple.com/co/app/velyt/id6778179192?ct=web-descargar&pt=128952463" data-cta="descargar-appstore">
         <img src="../assets/app-store-badge.svg" alt="Descárgala en el App Store" height="46">
       </a>
       <div class="store-btn-wrap is-soon" aria-disabled="true">
