@@ -57,6 +57,10 @@ Do not re-add a Pages workflow to `velyt-app`: Pages is not enabled there, so
 - Google Play: **not published.** The badge is shown disabled with a
   "Próximamente" label and links nowhere. When the app ships, restore the link in
   `index.html` and the Android fallback in the deep-link script.
+- Home CTA: the primary hero action is "Descárgala en el App Store" through
+  `/descargar/?ct=web-hero`; web onboarding is the secondary link. The nav links
+  to `/descargar/?ct=web-nav`, and campaign bio links that still land on `/` with
+  `utm_source=ig&utm_content=link_in_bio` redirect to `/descargar/?ct=ig-bio`.
 - Share / deep-link base: `https://sobusadriver.github.io/velyt-web`, set through
   `EXPO_PUBLIC_SHARE_BASE_URL` in `eas.json`
 - App Links host: `sobusadriver.github.io` with `pathPrefix: /velyt-web`, set in
